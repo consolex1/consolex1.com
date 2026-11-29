@@ -6,6 +6,7 @@ import { hostingResources } from '@/lib/hosting-pages';
 import { parseHeading, readingMinutes, renderInline, slugify, splitParagraphs } from '@/lib/guide-utils';
 import GuideToc from './GuideToc';
 import ShareButton from './ShareButton';
+import FaqJsonLd from './FaqJsonLd';
 
 export default function GuideArticle({
   guide,
@@ -70,6 +71,7 @@ export default function GuideArticle({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
+      <FaqJsonLd faqs={guide.faqs} />
       {howTo && (
         <script
           type="application/ld+json"

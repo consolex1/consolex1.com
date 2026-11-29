@@ -22,10 +22,10 @@ export function withSocial(path: string, meta: Metadata): Metadata {
             siteName: 'consolex1',
             type: 'website',
             locale,
-            url: `${SITE_URL}${path === '/' ? '' : path}`,
             title,
             description,
             ...meta.openGraph,
+            url: `${SITE_URL}${path === '/' ? '/' : path}`,
             images: [{ url: image, width: 1200, height: 630, alt: title ?? 'consolex1' }],
         },
         twitter: {

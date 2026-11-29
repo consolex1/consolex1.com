@@ -10,9 +10,14 @@ export function generateStaticParams() {
   return getGuides('en').map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const guide = getGuide('en', params.slug);
-  const translation = getGuideTranslation('en', params.slug);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const guide = getGuide('en', slug);
+  const translation = getGuideTranslation('en', slug);
   if (!guide || !translation) return {};
   const canonical = `https://consolex1.com/en/guides/${guide.slug}`;
   return {
@@ -40,8 +45,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function EnglishGuidePage({ params }: { params: { slug: string } }) {
-  const guide = getGuide('en', params.slug);
+export default async function EnglishGuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const guide = getGuide('en', slug);
   if (!guide) notFound();
   return <GuideArticle guide={guide} locale="en" />;
 }

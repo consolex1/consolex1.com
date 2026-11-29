@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { HostingPageContent, Locale } from '@/lib/hosting-pages';
 import { hostingResources } from '@/lib/hosting-pages';
 import { getGuides } from '@/lib/guides';
+import FaqJsonLd from './FaqJsonLd';
 
 type HostingLandingProps = {
   content: HostingPageContent;
@@ -11,22 +12,9 @@ type HostingLandingProps = {
 export default function HostingLanding({ content, locale }: HostingLandingProps) {
   const guideIndices = content.slug.endsWith('france') ? [0, 1] : [0, 1, 2];
   const relatedGuides = getGuides(locale).filter((_, index) => guideIndices.includes(index));
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: content.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
-      />
+      <FaqJsonLd faqs={content.faqs} />
       <section className="my-[clamp(3rem,7vw,5rem)] mt-8! sm:mt-10! [.hero~main_&]:mt-2! **:data-[reveal=header]:animate-rise [.hero~main_&_h1]:text-[clamp(1.35rem,2.4vw,1.85rem)] [.hero~main_&_h1]:max-w-[34ch]" data-intro>
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
           <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">{content.badge}</span>

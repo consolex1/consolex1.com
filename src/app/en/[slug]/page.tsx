@@ -15,9 +15,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const page = getHostingPage('en', params.slug);
+  const { slug } = await params;
+  const page = getHostingPage('en', slug);
   if (!page) return {};
 
   const frenchPage = getHostingPages('fr').find((entry) => {
@@ -61,8 +62,9 @@ export async function generateMetadata({
   };
 }
 
-export default function EnglishHostingPage({ params }: { params: { slug: string } }) {
-  const content = getHostingPage('en', params.slug);
+export default async function EnglishHostingPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const content = getHostingPage('en', slug);
   if (!content) notFound();
   return <HostingLanding content={content} locale="en" />;
 }
