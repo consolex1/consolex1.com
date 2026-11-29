@@ -1,36 +1,31 @@
-# Sample workflow for building and deploying a Next.js site to GitHub Pages
-#
-# To get started with Next.js see: https://nextjs.org/docs/getting-started
-#
 name: Deploy Next.js site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
 
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Build job
+  # ============================================================
+  # BUILD
+  # ============================================================
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Detect package manager
         id: detect-package-manager
         run: |
@@ -38,57 +33,212 @@ jobs:
             echo "manager=yarn" >> $GITHUB_OUTPUT
             echo "command=install" >> $GITHUB_OUTPUT
             echo "runner=yarn" >> $GITHUB_OUTPUT
-            exit 0
           elif [ -f "${{ github.workspace }}/package.json" ]; then
             echo "manager=npm" >> $GITHUB_OUTPUT
             echo "command=ci" >> $GITHUB_OUTPUT
             echo "runner=npx --no-install" >> $GITHUB_OUTPUT
-            exit 0
           else
             echo "Unable to determine package manager"
             exit 1
           fi
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: ${{ steps.detect-package-manager.outputs.manager }}
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          #
-          # Enable Pages site configuration if it is not already enabled.
-#          enablement: all
           static_site_generator: next
-      - name: Restore cache
+
+      - name: Restore Next.js cache
         uses: actions/cache@v4
         with:
           path: |
             .next/cache
-          # Generate a new cache whenever packages or source files change.
           key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}
-          # If source files changed but packages didn't, rebuild from a prior cache.
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
+
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
-      - name: Upload artifact
+
+      # ========================================================
+      # VERIFY SITEMAP
+      # ========================================================
+      - name: Verify sitemap
+        run: |
+          set -e
+
+          if [ ! -f "./out/sitemap.xml" ]; then
+            echo "ERROR: out/sitemap.xml was not found."
+            echo "Make sure your Next.js sitemap is generated correctly."
+            exit 1
+          fi
+
+          echo "Sitemap found:"
+          cat ./out/sitemap.xml
+
+      # ========================================================
+      # SAVE SITEMAP FOR INDEXNOW JOB
+      # ========================================================
+      - name: Upload sitemap for IndexNow
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-sitemap
+          path: ./out/sitemap.xml
+          retention-days: 1
+
+      # ========================================================
+      # UPLOAD SITE FOR GITHUB PAGES
+      # ========================================================
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
-  # Deployment job
+
+  # ============================================================
+  # DEPLOY
+  # ============================================================
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     runs-on: ubuntu-latest
     needs: build
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # ========================================================
+      # DOWNLOAD SITEMAP
+      # ========================================================
+      - name: Download sitemap
+        uses: actions/download-artifact@v4
+        with:
+          name: indexnow-sitemap
+          path: ./indexnow
+
+      # ========================================================
+      # INDEXNOW
+      # ========================================================
+      - name: Notify IndexNow
+        env:
+          INDEXNOW_KEY: "1c6b1166891d4651ac9a13b691d42cae"
+          INDEXNOW_HOST: "consolex1.com"
+        run: |
+          set -e
+
+          SITEMAP="./indexnow/sitemap.xml"
+
+          if [ ! -f "$SITEMAP" ]; then
+            echo "ERROR: sitemap.xml not found."
+            exit 1
+          fi
+
+          echo "Reading sitemap..."
+
+          python3 <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          import json
+          import urllib.request
+          import urllib.error
+
+          sitemap_path = "./indexnow/sitemap.xml"
+          host = os.environ["INDEXNOW_HOST"]
+          key = os.environ["INDEXNOW_KEY"]
+
+          # ----------------------------------------------------
+          # Parse sitemap
+          # ----------------------------------------------------
+          tree = ET.parse(sitemap_path)
+          root = tree.getroot()
+
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+          urls = []
+
+          for loc in root.findall(f".//{namespace}loc"):
+              if loc.text:
+                  url = loc.text.strip()
+
+                  # Sécurité : on ne soumet que les URLs
+                  # appartenant à consolex1.com
+                  if url.startswith(f"https://{host}/") or url == f"https://{host}":
+                      urls.append(url)
+
+          # Supprime les doublons en conservant l'ordre
+          urls = list(dict.fromkeys(urls))
+
+          print(f"Found {len(urls)} URLs in sitemap.")
+
+          if not urls:
+              raise SystemExit("ERROR: No valid URLs found in sitemap.")
+
+          # ----------------------------------------------------
+          # IndexNow accepte jusqu'à 10 000 URLs par requête.
+          # Ton site (~80 URLs) reste très largement sous la limite.
+          # ----------------------------------------------------
+          batch_size = 10000
+
+          for start in range(0, len(urls), batch_size):
+              batch = urls[start:start + batch_size]
+
+              payload = {
+                  "host": host,
+                  "key": key,
+                  "keyLocation": f"https://{host}/{key}.txt",
+                  "urlList": batch
+              }
+
+              data = json.dumps(payload).encode("utf-8")
+
+              request = urllib.request.Request(
+                  "https://api.indexnow.org/indexnow",
+                  data=data,
+                  headers={
+                      "Content-Type": "application/json; charset=utf-8"
+                  },
+                  method="POST"
+              )
+
+              print(
+                  f"Sending batch {start + 1}-{start + len(batch)} "
+                  f"of {len(urls)} URLs..."
+              )
+
+              try:
+                  with urllib.request.urlopen(request) as response:
+                      status = response.status
+                      body = response.read().decode("utf-8")
+
+                      print(f"IndexNow HTTP status: {status}")
+                      print(body)
+
+                      if status not in (200, 202):
+                          raise SystemExit(
+                              f"IndexNow returned unexpected status: {status}"
+                          )
+
+              except urllib.error.HTTPError as error:
+                  body = error.read().decode("utf-8", errors="replace")
+
+                  print(f"IndexNow HTTP error: {error.code}")
+                  print(body)
+
+                  raise
+
+          print(
+              f"Successfully submitted {len(urls)} URLs to IndexNow."
+          )
+          PY
