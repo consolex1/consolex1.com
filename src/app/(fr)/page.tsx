@@ -198,17 +198,12 @@ const relatedPages = [
     href: '/hebergement-france',
   },
   {
-    title: 'Hébergement gratuit en France',
-    description: 'Comprendre la localisation à Paris, Equinix PA5 et les limites de l’offre gratuite.',
-    href: '/hebergement-gratuit-france',
-  },
-  {
     title: 'Hébergement sans carte bancaire',
     description: 'Démarrer sur le plan à 0 € sans saisir de coordonnées de carte.',
     href: '/hebergement-gratuit-sans-carte-bancaire',
   },
   {
-    title: 'Hébergement gratuit',
+    title: 'Détails de l’offre gratuite',
     description: 'Consulter les runtimes pris en charge, les ressources et les questions fréquentes.',
     href: '/hebergement-gratuit',
   },

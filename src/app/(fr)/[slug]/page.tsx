@@ -20,16 +20,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = getHostingPage('fr', slug);
   if (!page) return {};
+  const canonicalPage = getHostingPage('fr', page.canonicalSlug ?? page.slug);
+  if (!canonicalPage) return {};
 
   const englishSlugs: Record<string, string> = {
     'hebergement-gratuit': 'free-hosting',
-    'hebergement-gratuit-france': 'free-hosting-france',
     'hebergement-gratuit-sans-carte-bancaire': 'free-hosting-without-credit-card',
   };
-  const englishPage = getHostingPage('en', englishSlugs[page.slug]);
+  const englishPage = getHostingPage('en', englishSlugs[canonicalPage.slug]);
   if (!englishPage) return {};
 
-  const canonical = `${baseUrl}/${page.slug}`;
+  const canonical = `${baseUrl}/${canonicalPage.slug}`;
   return {
     title: page.title,
     description: page.description,

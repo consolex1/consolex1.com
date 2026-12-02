@@ -7,6 +7,7 @@ export type HostingFaq = {
 
 export type HostingPageContent = {
   slug: string;
+  canonicalSlug?: string;
   title: string;
   description: string;
   badge: string;
@@ -20,10 +21,10 @@ const hostingPages: Record<Locale, HostingPageContent[]> = {
   en: [
     {
       slug: 'free-hosting',
-      title: 'Free Hosting in France for Apps and Bots',
-      description: 'Start with free hosting in France for Node.js apps, Python services and Discord bots. No payment details are required for the free plan.',
-      badge: 'Free hosting • France',
-      heading: 'Free hosting for apps, bots and websites',
+      title: 'The consolex1 Free Hosting Plan: Limits and Setup',
+      description: 'See what the consolex1 free hosting plan includes, its resource limits, supported runtimes and how to get started.',
+      badge: 'Free hosting plan • Details',
+      heading: 'What the consolex1 free hosting plan includes',
       shortAnswer: 'consolex1 is a French free hosting provider for small Node.js apps, Python services and Discord bots. The free plan costs €0 and does not require a credit card; servers are located in Paris at Equinix PA5.',
       sections: [
         {
@@ -50,6 +51,7 @@ const hostingPages: Record<Locale, HostingPageContent[]> = {
     },
     {
       slug: 'free-hosting-france',
+      canonicalSlug: 'free-hosting',
       title: 'Free Hosting in France | Paris Server',
       description: 'Compare free hosting in France for small apps and bots. consolex1 has a €0 plan, no credit-card requirement and infrastructure in Paris at Equinix PA5.',
       badge: 'Free hosting • Paris, France',
@@ -112,10 +114,10 @@ const hostingPages: Record<Locale, HostingPageContent[]> = {
   fr: [
     {
       slug: 'hebergement-gratuit',
-      title: 'Hébergement gratuit en France pour applications et bots',
-      description: 'Démarrez gratuitement un bot Discord, une application Node.js ou un service Python en France, sans carte bancaire, avec consolex1.',
-      badge: 'Hébergement gratuit • France',
-      heading: 'Hébergement gratuit pour apps, bots et sites',
+      title: 'Offre gratuite consolex1 : ressources et fonctionnement',
+      description: 'Découvrez les ressources, les limites, les runtimes pris en charge et le fonctionnement de l’offre gratuite consolex1.',
+      badge: 'Offre gratuite • Détails',
+      heading: 'Ce que comprend l’offre gratuite consolex1',
       shortAnswer: 'consolex1 est un hébergeur français gratuit pour petits projets Node.js, services Python et bots Discord. L’offre gratuite coûte 0 € et ne demande pas de carte bancaire ; les serveurs sont à Paris, chez Equinix PA5.',
       sections: [
         {
@@ -142,6 +144,7 @@ const hostingPages: Record<Locale, HostingPageContent[]> = {
     },
     {
       slug: 'hebergement-gratuit-france',
+      canonicalSlug: 'hebergement-gratuit',
       title: 'Hébergement gratuit en France | Serveur à Paris',
       description: 'Découvrez un hébergement gratuit en France pour petits projets. consolex1 propose une offre à 0 €, sans carte bancaire, sur une infrastructure à Paris chez Equinix PA5.',
       badge: 'Hébergement gratuit • Paris, France',
@@ -213,8 +216,7 @@ export function getHostingPage(locale: Locale, slug: string) {
 
 export const hostingResources = {
   en: [
-    { title: 'Free hosting', href: '/en/free-hosting' },
-    { title: 'Free hosting in France', href: '/en/free-hosting-france' },
+    { title: 'Free hosting plan details', href: '/en/free-hosting' },
     { title: 'Free hosting without a credit card', href: '/en/free-hosting-without-credit-card' },
     { title: 'Free Discord bot hosting', href: '/en/discord-bot-hosting' },
     { title: 'Free Node.js hosting', href: '/en/nodejs-hosting' },
@@ -223,8 +225,7 @@ export const hostingResources = {
     { title: 'Guides', href: '/en/guides' },
   ],
   fr: [
-    { title: 'Hébergement gratuit', href: '/hebergement-gratuit' },
-    { title: 'Hébergement gratuit en France', href: '/hebergement-gratuit-france' },
+    { title: 'Détails de l’offre gratuite', href: '/hebergement-gratuit' },
     { title: 'Hébergement sans carte bancaire', href: '/hebergement-gratuit-sans-carte-bancaire' },
     { title: 'Hébergement gratuit de bot Discord', href: '/hebergement-bot-discord' },
     { title: 'Hébergement gratuit Node.js', href: '/hebergement-nodejs' },

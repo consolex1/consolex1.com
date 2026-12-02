@@ -176,17 +176,12 @@ const relatedPages = [
     href: '/en/pterodactyl-hosting',
   },
   {
-    title: 'Free hosting in France',
-    description: 'Learn about the Paris location, the Equinix PA5 datacenter and free-plan limits.',
-    href: '/en/free-hosting-france',
-  },
-  {
     title: 'Free hosting without a credit card',
     description: 'Start on the €0 plan without entering card details.',
     href: '/en/free-hosting-without-credit-card',
   },
   {
-    title: 'Free hosting',
+    title: 'Free hosting plan details',
     description: 'Check supported runtimes, free resources and frequently asked questions.',
     href: '/en/free-hosting',
   },

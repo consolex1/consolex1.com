@@ -65,8 +65,8 @@ export function getSitePages(): SitePage[] {
         const other = locale === 'fr' ? 'en' : 'fr';
 
         const hosting = getHostingPages(locale);
-        const hostingOther = getHostingPages(other);
-        hosting.forEach((page, i) =>
+        const hostingOther = getHostingPages(other).filter((page) => !page.canonicalSlug);
+        hosting.filter((page) => !page.canonicalSlug).forEach((page, i) =>
             pages.push({
                 path: `${prefix(locale)}/${page.slug}`,
                 title: page.title,
