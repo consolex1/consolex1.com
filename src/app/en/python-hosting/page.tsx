@@ -59,7 +59,7 @@ export default function EnHebergementPythonPage() {
           <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">Python • France</span>
           <h1>Free Python hosting in France</h1>
           <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">
-            consolex1 is a French free hosting provider for small Python services, scripts and Discord bots, with servers in Paris at Equinix PA5.
+            consolex1 is a French free hosting provider for small Python services, scripts and Discord bots, with servers in Paris at Equinix PA5. The Python Universal egg recommended by consolex1 is available on <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-python" target="_blank" rel="noopener noreferrer">GitHub</a>.
           </p>
         </div>
       </section>

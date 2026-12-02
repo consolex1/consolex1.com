@@ -20,6 +20,7 @@ const footerLinks = {
     statusUrl: 'https://status.consolex1.com',
     mapsUrl: 'https://maps.app.goo.gl/K8AQ4841f52D5dqA9',
     trustpilotUrl: 'https://fr.trustpilot.com/review/consolex1.com',
+    githubUrl: 'https://github.com/consolex1',
     legalLabel: 'Mentions légales',
     termsLabel: 'CGU',
     privacyLabel: 'Politique de confidentialité',
@@ -30,6 +31,7 @@ const footerLinks = {
     statsLabel: 'Statistiques',
     mapsLabel: 'Google Maps',
     trustpilotLabel: 'Trustpilot',
+    githubLabel: 'GitHub',
     cookiesLabel: 'Gérer mes cookies',
   },
   en: {
@@ -42,6 +44,7 @@ const footerLinks = {
     statusUrl: 'https://status.consolex1.com',
     mapsUrl: 'https://maps.app.goo.gl/K8AQ4841f52D5dqA9',
     trustpilotUrl: 'https://www.trustpilot.com/review/consolex1.com',
+    githubUrl: 'https://github.com/consolex1',
     legalLabel: 'Legal notice',
     termsLabel: 'Terms',
     privacyLabel: 'Privacy policy',
@@ -52,6 +55,7 @@ const footerLinks = {
     statsLabel: 'Statistics',
     mapsLabel: 'Google Maps',
     trustpilotLabel: 'Trustpilot',
+    githubLabel: 'GitHub',
     cookiesLabel: 'Manage cookies',
   },
 };
@@ -109,6 +113,9 @@ export default function Footer({ locale }: FooterProps) {
           </Link>
           <a className={linkClass} href={links.trustpilotUrl} target="_blank" rel="noopener noreferrer">
             {links.trustpilotLabel}
+          </a>
+          <a className={linkClass} href={links.githubUrl} target="_blank" rel="noopener noreferrer">
+            {links.githubLabel}
           </a>
           <CookieSettingsButton label={links.cookiesLabel} className={`${linkClass} cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-inherit`} />
         </nav>

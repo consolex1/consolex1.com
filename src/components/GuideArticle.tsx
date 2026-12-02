@@ -56,12 +56,12 @@ export default function GuideArticle({
     guide.slug.includes('nodejs') || guide.slug.includes('discordjs')
       ? {
         name: 'Node.js Universal',
-        url: 'https://github.com/console-x1/pterodactyl-node',
+        url: 'https://github.com/consolex1/pterodactyl-egg-nodejs',
       }
       : guide.slug.includes('python') || guide.slug.includes('discord-py')
         ? {
           name: 'Python Universal',
-          url: 'https://github.com/console-x1/pterodactyl-python',
+          url: 'https://github.com/consolex1/pterodactyl-egg-python',
         }
         : undefined;
 

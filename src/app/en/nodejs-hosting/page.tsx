@@ -61,7 +61,7 @@ export default function EnHebergementNodejsPage() {
           <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">Node.js • France</span>
           <h1>Free Node.js hosting in France</h1>
           <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">
-            consolex1 is a French free hosting provider for small Node.js apps, APIs and Discord bots, with infrastructure in Paris and a Pterodactyl panel.
+            consolex1 is a French free hosting provider for small Node.js apps, APIs and Discord bots, with infrastructure in Paris and a Pterodactyl panel. The Node.js Universal egg recommended by consolex1 is available on <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-nodejs" target="_blank" rel="noopener noreferrer">GitHub</a>.
           </p>
         </div>
       </section>
