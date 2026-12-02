@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
-import HostingFaqs from '@/components/HostingFaqs';
 
 export const metadata: Metadata = withSocial('/en/france-hosting', {
   alternates: {
@@ -13,7 +12,7 @@ export const metadata: Metadata = withSocial('/en/france-hosting', {
   },
   title: 'Hosting in France | consolex1',
   description:
-    'Hosting in France for Discord bots, APIs, web services and Node.js/Python apps with consolex1.',
+    'Learn about consolex1 infrastructure in Paris at the Equinix PA5 datacenter and services managed through Pterodactyl.',
   keywords: [
     'hosting in france',
     'french hosting',
@@ -33,19 +32,19 @@ export const metadata: Metadata = withSocial('/en/france-hosting', {
 
 const benefits = [
   {
-    title: 'Lower latency',
+    title: 'Located in Paris',
     description:
-      'Hosting locally in France is especially useful for websites, APIs and bots serving users across Europe.',
+      'The consolex1 hosting infrastructure is in Paris, France, at the Equinix PA5 datacenter.',
   },
   {
-    title: 'Clarity and proximity',
+    title: 'Location does not guarantee latency',
     description:
-      'A France-based datacenter can be a useful signal for projects wanting a European deployment option with strong local identity.',
+      'Geographic distance can matter, but response times also depend on each user’s ISP and the network route to the server.',
   },
   {
-    title: 'Easy to manage',
+    title: 'Managed through Pterodactyl',
     description:
-      'The Pterodactyl panel helps you manage services quickly without forcing a complex technical stack.',
+      'Instances are managed in the panel, with access to files, SFTP and the live console.',
   },
 ];
 
@@ -64,7 +63,7 @@ export default function EnHebergementFrancePage() {
 
       <section className="my-[clamp(3rem,7vw,5rem)]">
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <h2>Why choose French hosting?</h2>
+          <h2>Infrastructure and service management</h2>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
           {benefits.map((item) => (
@@ -76,7 +75,9 @@ export default function EnHebergementFrancePage() {
         </div>
       </section>
 
-      <HostingFaqs locale="en" subject="a small project hosted in France" />
+      <p className="my-6 text-[.95rem] text-soft">
+        Activity figures are available on the <Link className="underline underline-offset-4 hover:text-ink" href="/en/stats">Statistics page</Link>, where they are loaded dynamically.
+      </p>
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>
         <div>

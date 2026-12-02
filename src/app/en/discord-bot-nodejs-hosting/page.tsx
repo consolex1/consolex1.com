@@ -64,6 +64,15 @@ export default function EnHebergementBotDiscordNodejsPage() {
         </div>
       </section>
 
+      <section className="my-[clamp(3rem,7vw,5rem)]">
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Changing the Node.js version</h2>
+          <p>
+            In the Pterodactyl panel, select the image you want in the Startup tab. See the <Link className="underline underline-offset-4 hover:text-ink" href="/en/nodejs-hosting">Node.js hosting page</Link> for available versions and their details.
+          </p>
+        </div>
+      </section>
+
       <HostingFaqs locale="en" subject="a Discord bot built with Node.js" />
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>

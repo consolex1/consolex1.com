@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
-import HostingFaqs from '@/components/HostingFaqs';
 
 export const metadata: Metadata = withSocial('/hebergement-france', {
   alternates: {
@@ -13,7 +12,7 @@ export const metadata: Metadata = withSocial('/hebergement-france', {
   },
   title: 'Hébergement en France | consolex1',
   description:
-    'Hébergement en France pour bots Discord, APIs, services web et applications Node.js/Python avec consolex1.',
+    'Découvrez l’infrastructure de consolex1 située à Paris, dans le datacenter Equinix PA5, et les services gérés avec Pterodactyl.',
   keywords: [
     'hébergement france',
     'hébergement français',
@@ -30,19 +29,19 @@ export const metadata: Metadata = withSocial('/hebergement-france', {
 
 const benefits = [
   {
-    title: 'Latence réduite',
+    title: 'Localisation à Paris',
     description:
-      'Un hébergement localisé en France est particulièrement intéressant pour les sites, APIs et bots utilisés dans l’Union européenne.',
+      'L’infrastructure consolex1 est hébergée à Paris, en France, dans le datacenter Equinix PA5.',
   },
   {
-    title: 'Conformité et proximité',
+    title: 'Une localisation ne garantit pas la latence',
     description:
-      'Avoir un datacenter en France apporte de la clarté pour les projets qui veulent un hébergement européen et facilement identifiable.',
+      'La distance géographique peut compter, mais les temps de réponse dépendent aussi du fournisseur d’accès et du routage entre chaque utilisateur et le serveur.',
   },
   {
-    title: 'Simple à gérer',
+    title: 'Gestion par Pterodactyl',
     description:
-      'Le panel Pterodactyl aide à gérer les services rapidement, sans étapes techniques complexes et sans dépendance à une stack lourde.',
+      'Les instances se gèrent depuis le panel, avec accès aux fichiers, au SFTP et à la console en direct.',
   },
 ];
 
@@ -61,7 +60,7 @@ export default function HebergementFrancePage() {
 
       <section className="my-[clamp(3rem,7vw,5rem)]">
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <h2>Pourquoi un hébergement français ?</h2>
+          <h2>Infrastructure et accès aux services</h2>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
           {benefits.map((item) => (
@@ -73,12 +72,14 @@ export default function HebergementFrancePage() {
         </div>
       </section>
 
-      <HostingFaqs locale="fr" subject="un petit projet hébergé en France" />
+      <p className="my-6 text-[.95rem] text-soft">
+        Les chiffres d’activité sont consultables sur la <Link className="underline underline-offset-4 hover:text-ink" href="/stats">page Statistiques</Link>, où ils sont chargés dynamiquement.
+      </p>
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>
         <div>
           <h2>Vous cherchez un hébergeur français ?</h2>
-          <p>consolex1 peut être une solution pratique si vous voulez commencer rapidement avec un panel intuitif et des services plats.</p>
+          <p>consolex1 peut convenir aux petits projets qui veulent gérer leurs services depuis Pterodactyl plutôt qu’administrer un VPS.</p>
         </div>
         <Link className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-transparent font-semibold no-underline cursor-pointer transition-[translate,box-shadow,background-color,background-size,border-color,color] duration-200 ease-soft active:translate-x-0 active:translate-y-0 active:shadow-none min-h-11 px-5 py-2.5 text-[.95rem] bg-brand text-on-brand hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_0_var(--c-accent)] after:content-['→'] after:-ml-2 after:w-0 after:overflow-hidden after:opacity-0 after:transition-[width,margin,opacity] after:duration-200 hover:after:ml-0 hover:after:w-4 hover:after:opacity-100" data-cta href="/tarif">
           Explorer les offres

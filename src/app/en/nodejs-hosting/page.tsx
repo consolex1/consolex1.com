@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
-import HostingFaqs from '@/components/HostingFaqs';
 
 export const metadata: Metadata = withSocial('/en/nodejs-hosting', {
   alternates: {
@@ -13,7 +12,7 @@ export const metadata: Metadata = withSocial('/en/nodejs-hosting', {
   },
   title: 'Free Node.js Hosting in France | consolex1',
   description:
-    'Host your Node.js applications in France with consolex1, including Pterodactyl, simple deployment and resources for APIs and web services.',
+    'Explore the Node.js versions and npm, pnpm and Yarn support in consolex1’s public Universal Egg for apps and Discord bots.',
   keywords: [
     'node.js hosting',
     'nodejs hosting',
@@ -27,31 +26,6 @@ export const metadata: Metadata = withSocial('/en/nodejs-hosting', {
     'consolex1',
   ],
 } as Metadata);
-
-const useCases = [
-  {
-    title: 'APIs and web services',
-    description:
-      'Host REST APIs, webhooks and reliable services using a fast setup and a simple administrative interface.',
-  },
-  {
-    title: 'Bots and automation tools',
-    description:
-      'A Discord bot, scheduler or automation service works well on a stable infrastructure located in France.',
-  },
-  {
-    title: 'Fast deployment',
-    description:
-      'Pterodactyl helps you launch, configure and restart projects without unnecessary overhead.',
-  },
-];
-
-const checklist = [
-  'Choose a plan that fits your app RAM, storage and expected daily usage.',
-  'Use the console and SFTP to deploy files and configure your project.',
-  'Prefer regular backups to protect databases and critical files.',
-  'Test your application through the domain, ports and environment variables.',
-];
 
 export default function EnHebergementNodejsPage() {
   return (
@@ -67,33 +41,44 @@ export default function EnHebergementNodejsPage() {
       </section>
 
       <section className="my-[clamp(3rem,7vw,5rem)]">
-        <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <h2>What is this hosting for?</h2>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
-          {useCases.map((item) => (
-            <article key={item.title} className="relative block rounded-xl border border-line bg-panel p-5 text-soft no-underline transition-[border-color,background-color] duration-200 hover:border-line-strong hover:bg-panel-hover sm:p-6 [&_h2]:mb-2 [&_h2]:text-[1.1rem] [&_h3]:mb-2 [&_h3]:text-[1.1rem] [&_p]:m-0 [&_p]:text-[.95rem] [&_p]:leading-[1.6] [&_p]:text-mute [a&]:pr-12 [a&]:after:absolute [a&]:after:top-5 [a&]:after:right-5 [a&]:after:text-mute [a&]:after:content-['→'] [a&]:after:transition-[translate,color] [a&]:after:duration-200 [a&]:hover:after:translate-x-1 [a&]:hover:after:text-accent" data-reveal>
-              <h2>{item.title}</h2>
-              <p>{item.description}</p>
-            </article>
-          ))}
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Node.js versions and compatibility</h2>
+          <p>
+            The Node.js Universal Egg published by consolex1 provides Node.js 14, 16, 18, 20, 22, 24 and 26. Older generations remain available for existing projects and dependencies; choose a recent compatible version for a new project. Members can change the version by selecting its Docker image in the Startup tab of the Pterodactyl panel.
+          </p>
         </div>
       </section>
 
       <section className="my-[clamp(3rem,7vw,5rem)]">
-        <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <h2>Production checklist</h2>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
-          {checklist.map((item) => (
-            <article key={item} className="relative block rounded-xl border border-line bg-panel p-5 text-soft no-underline transition-[border-color,background-color] duration-200 hover:border-line-strong hover:bg-panel-hover sm:p-6 [&_h2]:mb-2 [&_h2]:text-[1.1rem] [&_h3]:mb-2 [&_h3]:text-[1.1rem] [&_p]:m-0 [&_p]:text-[.95rem] [&_p]:leading-[1.6] [&_p]:text-mute [a&]:pr-12 [a&]:after:absolute [a&]:after:top-5 [a&]:after:right-5 [a&]:after:text-mute [a&]:after:content-['→'] [a&]:after:transition-[translate,color] [a&]:after:duration-200 [a&]:hover:after:translate-x-1 [a&]:hover:after:text-accent" data-reveal>
-              <p>{item}</p>
-            </article>
-          ))}
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Dependency installation and startup</h2>
+          <p>
+            When a project has a <code>package.json</code>, the installer detects npm, pnpm or Yarn from the <code>packageManager</code> field (for pnpm/Yarn) and lockfiles. It uses the installation mode suited to the lockfile, with npm as the default. If there is no <code>package.json</code>, dependency installation is skipped.
+          </p>
+          <p>
+            The configurable <code>STARTUP_CMD</code> and <code>SECOND_CMD</code> variables define the startup command (defaults: <code>npm install</code>, then <code>node .</code>). You can set a project-specific entry point such as <code>node src/index.js</code>.
+          </p>
         </div>
       </section>
 
-      <HostingFaqs locale="en" subject="a small Node.js application" />
+      <section className="my-[clamp(3rem,7vw,5rem)]">
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Maintained images and public source</h2>
+          <p>
+            Node.js images are published on GitHub Container Registry and regularly refreshed to follow upstream releases and their maintenance and security updates when they can be integrated correctly. This policy is not a promise of same-day availability.
+          </p>
+          <p>
+            Read the Egg and its installation script in the repository, open an issue to report a problem, or propose a pull request. For Discord bots, see the dedicated page and the <Link className="underline underline-offset-4 hover:text-ink" href="/en/guides">deployment guides</Link>.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[.95rem]">
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-nodejs" target="_blank" rel="noopener noreferrer">Node.js Egg on GitHub</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-nodejs/pkgs/container/pterodactyl-egg-nodejs" target="_blank" rel="noopener noreferrer">Node.js images on GHCR</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-nodejs/issues" target="_blank" rel="noopener noreferrer">Issues and bug reports</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-nodejs/pulls" target="_blank" rel="noopener noreferrer">Pull requests and contributions</a>
+          <Link className="underline underline-offset-4 hover:text-ink" href="/en/discord-bot-nodejs-hosting">Node.js Discord bot hosting</Link>
+        </div>
+      </section>
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>
         <div>

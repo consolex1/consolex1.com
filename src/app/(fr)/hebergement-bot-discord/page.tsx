@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
-import HostingFaqs from '@/components/HostingFaqs';
 
 export const metadata: Metadata = withSocial('/hebergement-bot-discord', {
   alternates: {
@@ -13,7 +12,7 @@ export const metadata: Metadata = withSocial('/hebergement-bot-discord', {
   },
   title: 'Hébergement gratuit de bot Discord en France | consolex1',
   description:
-    'Hébergez votre bot Discord en France sur consolex1 avec Node.js, Python, Pterodactyl, sauvegardes et infrastructure locale.',
+    'Hébergez un petit bot Discord Node.js ou Python sur consolex1, avec un panel Pterodactyl et une infrastructure située à Paris.',
   keywords: [
     'hébergement bot discord',
     'bot discord france',
@@ -34,7 +33,7 @@ const highlights = [
   {
     title: 'Infrastructure française',
     description:
-      'Les serveurs sont localisés en France, avec un datacenter Equinix PA5 à Paris pour des temps de réponse plus faibles pour l’Europe.',
+      'L’infrastructure se trouve à Paris, dans le datacenter Equinix PA5. La latence dépend aussi du routage et du réseau des utilisateurs.',
   },
   {
     title: 'Pterodactyl simple à utiliser',
@@ -47,17 +46,16 @@ const highlights = [
       'consolex1 prend en charge les bots Discord Node.js, Python, Java, Go et Rust selon les besoins du projet.',
   },
   {
-    title: 'Idéal pour les projets sérieux',
+    title: 'Pour petits bots et tests',
     description:
-      'Que vous lanciez un bot communautaire, un dashboard interne ou une API Discord, vous pouvez démarrer rapidement sans configuration lourde.',
+      'L’offre gratuite convient aux essais et aux petits projets qui respectent ses ressources publiées ; elle n’inclut ni base de données ni sauvegardes automatiques.',
   },
 ];
 
 const configuration = [
-  'Bot Discord Node.js : recommandé pour les interactions rapides, les shards et les services web.',
-  'Bot Discord Python : adapté aux scripts légers, aux tâches automatisées et aux intégrations API.',
-  'Bases de données : parfait pour stocker des données de guildes, commandes, logs et files d’attente.',
-  'Backups et stabilité : utilisez un plan adapté à la fréquence d’usage et aux besoins de production.',
+  'Pour un bot Node.js, l’Egg Universal gère npm, pnpm et Yarn selon le manifeste et les lockfiles du projet.',
+  'Pour un bot Python, l’Egg Universal crée un environnement .venv et installe les dépendances avec uv.',
+  'Le panel Pterodactyl donne accès aux fichiers, au SFTP et à la console ; consultez les pages runtime pour les détails de configuration.',
 ];
 
 const faqs = [
@@ -161,7 +159,6 @@ export default function HebergementBotDiscordPage() {
         </div>
       </section>
 
-      <HostingFaqs locale="fr" subject="un petit bot Discord" />
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>
         <div>

@@ -147,7 +147,7 @@ const faqs = [
   {
     question: 'Où sont hébergés les serveurs ?',
     answer:
-      "Notre infrastructure est située en France (datacenter Equinix PA5), pour réduire la latence pour toute l'Europe.",
+      "Notre infrastructure est située à Paris, dans le datacenter Equinix PA5. La latence dépend aussi du routage et du réseau de chaque utilisateur.",
   },
   {
     question: 'Combien de sauvegardes sont prévues ?',
@@ -297,6 +297,20 @@ export default function Home() {
             <h3>Guides de déploiement</h3>
             <p>Consultez les guides pratiques pour bots Discord, Node.js et Python.</p>
           </Link>
+        </div>
+      </section>
+
+      <section className="my-[clamp(3rem,7vw,5rem)]">
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Des environnements documentés, du code public</h2>
+          <p>
+            consolex1 développe et maintient ses Eggs Pterodactyl Node.js et Python. Les pages techniques expliquent leur configuration ; les dépôts et les images de conteneur sont consultables sur GitHub.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[.95rem]">
+          <Link className="underline underline-offset-4 hover:text-ink" href="/hebergement-nodejs">Environnement Node.js</Link>
+          <Link className="underline underline-offset-4 hover:text-ink" href="/hebergement-python">Environnement Python</Link>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1" target="_blank" rel="noopener noreferrer">Organisation consolex1 sur GitHub</a>
         </div>
       </section>
 

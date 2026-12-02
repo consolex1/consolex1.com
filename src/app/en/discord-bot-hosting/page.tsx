@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
-import HostingFaqs from '@/components/HostingFaqs';
 
 export const metadata: Metadata = withSocial('/en/discord-bot-hosting', {
   alternates: {
@@ -13,7 +12,7 @@ export const metadata: Metadata = withSocial('/en/discord-bot-hosting', {
   },
   title: 'Free Discord Bot Hosting in France | consolex1',
   description:
-    'Host your Discord bot in France with consolex1, using Node.js, Python, Pterodactyl, backups and a local infrastructure.',
+    'Host a small Node.js or Python Discord bot with consolex1, using the Pterodactyl panel and infrastructure located in Paris.',
   keywords: [
     'discord bot hosting',
     'hosting discord bot',
@@ -33,7 +32,7 @@ const highlights = [
   {
     title: 'France-based infrastructure',
     description:
-      'Servers are located in France, with the Equinix PA5 datacenter in Paris for lower latency across Europe.',
+      'The infrastructure is in Paris at the Equinix PA5 datacenter. Latency also depends on user networks and routing.',
   },
   {
     title: 'Simple Pterodactyl management',
@@ -46,17 +45,16 @@ const highlights = [
       'consolex1 supports Discord bots in Node.js, Python, Java, Go, Rust and nginx depending on project needs.',
   },
   {
-    title: 'Great for serious projects',
+    title: 'For small bots and testing',
     description:
-      'Whether you are launching a community bot, a dashboard service or a Discord API, you can get started quickly.',
+      'The free plan suits testing and small projects that fit its published resources; it does not include a database or automated backups.',
   },
 ];
 
 const configuration = [
-  'Discord bot in Node.js: recommended for fast interactions, shards and web services.',
-  'Discord bot in Python: well suited for lightweight scripts, automation and API integrations.',
-  'Databases: useful for storing guild data, commands, logs and queues.',
-  'Backups and stability: choose a plan that matches your usage frequency and production requirements.',
+  'For a Node.js bot, the Universal Egg handles npm, pnpm and Yarn based on the project manifest and lockfiles.',
+  'For a Python bot, the Universal Egg creates a .venv environment and installs dependencies with uv.',
+  'The Pterodactyl panel provides file, SFTP and console access; see the runtime pages for configuration details.',
 ];
 
 const faqs = [
@@ -160,7 +158,6 @@ export default function EnHebergementBotDiscordPage() {
         </div>
       </section>
 
-      <HostingFaqs locale="en" subject="a small Discord bot" />
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>
         <div>

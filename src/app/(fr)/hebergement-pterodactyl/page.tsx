@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
-import HostingFaqs from '@/components/HostingFaqs';
 
 export const metadata: Metadata = withSocial('/hebergement-pterodactyl', {
   alternates: {
@@ -28,19 +27,19 @@ export const metadata: Metadata = withSocial('/hebergement-pterodactyl', {
 
 const benefits = [
   {
-    title: 'Gestion centralisée',
+    title: 'Panel Pterodactyl',
     description:
-      'Pterodactyl aide à piloter plusieurs services depuis une même console, avec un accès rapide à la configuration et aux redémarrages.',
+      'Sur consolex1, le panel sert à gérer les fichiers, accéder au SFTP et à la console en direct, puis redémarrer les services.',
   },
   {
-    title: 'Idéal pour les développeurs',
+    title: 'Egg Node.js Universal',
     description:
-      'Que vous lanciez un bot Discord, une API Node.js ou un service Python, le panel permet d’organiser rapidement votre environnement.',
+      'Développé par consolex1, cet Egg expose plusieurs générations de Node.js et détecte npm, pnpm ou Yarn selon le projet.',
   },
   {
-    title: 'Accessible et lisible',
+    title: 'Egg Python Universal',
     description:
-      'La structure de Pterodactyl est pensée pour être simple à utiliser, même pour des projets qui évoluent rapidement.',
+      'L’Egg Python de consolex1 crée un environnement .venv et installe les dépendances avec uv à partir des fichiers pris en charge.',
   },
 ];
 
@@ -59,7 +58,7 @@ export default function HebergementPterodactylPage() {
 
       <section className="my-[clamp(3rem,7vw,5rem)]">
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <h2>Pourquoi utiliser Pterodactyl ?</h2>
+          <h2>Comment consolex1 utilise Pterodactyl</h2>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
           {benefits.map((item) => (
@@ -71,7 +70,22 @@ export default function HebergementPterodactylPage() {
         </div>
       </section>
 
-      <HostingFaqs locale="fr" subject="un projet géré avec Pterodactyl" />
+      <section className="my-[clamp(3rem,7vw,5rem)]">
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Eggs et images consultables sur GitHub</h2>
+          <p>
+            Un Egg Pterodactyl rassemble la configuration de démarrage, les variables et les images de conteneur associées à un environnement. consolex1 publie les dépôts de ses Eggs Node.js et Python ainsi que leurs images sur GitHub Container Registry. Les dépôts sont ouverts à la consultation, au signalement de bugs et aux contributions.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[.95rem]">
+          <Link className="underline underline-offset-4 hover:text-ink" href="/hebergement-nodejs">Détails de l’environnement Node.js</Link>
+          <Link className="underline underline-offset-4 hover:text-ink" href="/hebergement-python">Détails de l’environnement Python</Link>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-nodejs" target="_blank" rel="noopener noreferrer">Egg Node.js sur GitHub</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-python" target="_blank" rel="noopener noreferrer">Egg Python sur GitHub</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-nodejs/pkgs/container/pterodactyl-egg-nodejs" target="_blank" rel="noopener noreferrer">Images Node.js sur GHCR</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/orgs/consolex1/packages/container/package/pterodactyl-egg-python" target="_blank" rel="noopener noreferrer">Images Python sur GHCR</a>
+        </div>
+      </section>
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>
         <div>

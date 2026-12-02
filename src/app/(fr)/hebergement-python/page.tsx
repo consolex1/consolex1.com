@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
-import HostingFaqs from '@/components/HostingFaqs';
 
 export const metadata: Metadata = withSocial('/hebergement-python', {
   alternates: {
@@ -13,7 +12,7 @@ export const metadata: Metadata = withSocial('/hebergement-python', {
   },
   title: 'Hébergement gratuit Python en France | consolex1',
   description:
-    'Hébergez vos applications Python, scripts et services web en France avec consolex1 et Pterodactyl.',
+    'Découvrez les versions Python, l’environnement .venv et l’installation des dépendances uv dans l’Egg Universal public de consolex1.',
   keywords: [
     'hébergement python',
     'python hosting',
@@ -30,26 +29,26 @@ export const metadata: Metadata = withSocial('/hebergement-python', {
 
 const useCases = [
   {
-    title: 'Scripts et bots',
+    title: 'Versions Python et compatibilité',
     description:
-      'Les bots Python, tâches planifiées et services automatiques bénéficient d’une machine stable et d’un accès simple à la configuration.',
+      'L’Egg Python Universal propose Python 3.9, 3.10, 3.11, 3.12, 3.13, 3.14 et 3.15. Les anciennes générations restent disponibles pour les projets existants ; pour un nouveau projet, retenez la version compatible la plus récente. La version active correspond à l’image Python configurée pour l’instance Pterodactyl.',
   },
   {
-    title: 'APIs et backends',
+    title: 'Environnement virtuel',
     description:
-      'Déployez des applications Python avec gestion des dépendances, bases de données et redémarrage rapide selon vos besoins.',
+      'Les dépendances sont installées dans un environnement isolé .venv. Si la version Python de l’instance change, l’environnement est recréé.',
   },
   {
-    title: 'Web apps légères',
+    title: 'Fichier principal et arguments',
     description:
-      'Un hébergement adapté aux projets Python qui doivent rester accessibles en permanence et être facilement administrés.',
+      'Configurez le fichier d’entrée avec PY_FILE (main.py par défaut) et transmettez des arguments optionnels avec PY_ARGS.',
   },
 ];
 
 const notes = [
-  'Choisissez le plan le plus adapté au nombre de services, à la mémoire RAM et au stockage nécessaire.',
-  'Pterodactyl permet de gérer les instances avec un accès direct à la console et aux fichiers.',
-  'Une bonne supervision et des sauvegardes régulières sont essentielles pour les projets Python en production.',
+  'uv sync --frozen est utilisé lorsque pyproject.toml et uv.lock sont présents ; sinon l’Egg utilise le fichier requirements.txt configuré ou installe le projet depuis pyproject.toml.',
+  'La variable PY_PACKAGES permet d’ajouter des packages. Git est installé dans l’image, mais l’Egg ne clone ni ne synchronise automatiquement un dépôt.',
+  'Les images Python sont publiées sur GHCR et régulièrement actualisées pour suivre les évolutions upstream de maintenance et de sécurité, lorsqu’elles peuvent être intégrées correctement — sans promesse de disponibilité le jour même.',
 ];
 
 export default function HebergementPythonPage() {
@@ -67,7 +66,7 @@ export default function HebergementPythonPage() {
 
       <section className="my-[clamp(3rem,7vw,5rem)]">
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <h2>Pourquoi considérer consolex1 pour Python ?</h2>
+          <h2>Versions et configuration de l’Egg Python Universal</h2>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
           {useCases.map((item) => (
@@ -81,7 +80,7 @@ export default function HebergementPythonPage() {
 
       <section className="my-[clamp(3rem,7vw,5rem)]">
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <h2>Points à vérifier avant de lancer votre service</h2>
+          <h2>Dépendances et maintenance des images</h2>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3 sm:gap-4">
           {notes.map((item) => (
@@ -92,7 +91,21 @@ export default function HebergementPythonPage() {
         </div>
       </section>
 
-      <HostingFaqs locale="fr" subject="une petite application Python" />
+      <section className="my-[clamp(3rem,7vw,5rem)]">
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Code public et retours</h2>
+          <p>
+            Le dépôt contient l’Egg, le Dockerfile et l’entrypoint. Ouvrez une issue pour signaler un problème ou proposez une pull request. Pour un bot Python, consultez aussi la page dédiée et les <Link className="underline underline-offset-4 hover:text-ink" href="/guides">guides de déploiement</Link>.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[.95rem]">
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-python" target="_blank" rel="noopener noreferrer">Egg Python sur GitHub</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/orgs/consolex1/packages/container/package/pterodactyl-egg-python" target="_blank" rel="noopener noreferrer">Images Python sur GHCR</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-python/issues" target="_blank" rel="noopener noreferrer">Issues et signalement</a>
+          <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/consolex1/pterodactyl-egg-python/pulls" target="_blank" rel="noopener noreferrer">Pull requests et contributions</a>
+          <Link className="underline underline-offset-4 hover:text-ink" href="/hebergement-bot-discord-python">Hébergement de bot Discord Python</Link>
+        </div>
+      </section>
 
       <section className="relative mt-[clamp(3rem,7vw,5rem)] flex flex-col items-start justify-between gap-6 rounded-2xl border border-line-strong border-l-[3px] border-l-accent bg-panel p-6 sm:flex-row sm:items-center sm:p-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-3 [&_p]:mb-0 [&_p]:max-w-136 [&_p]:text-soft" data-reveal>
         <div>

@@ -13,7 +13,7 @@ export const metadata: Metadata = withSocial('/hebergement-bot-discord-nodejs', 
   },
   title: 'Hébergement Bot Discord Node.js en France | consolex1',
   description:
-    'Découvrez le meilleur hébergement bot Discord Node.js en France avec consolex1, Pterodactyl, stabilité et simplicité.',
+    'Hébergez un bot Discord Node.js en France avec consolex1, son Egg Pterodactyl public et ses ressources de déploiement.',
   keywords: [
     'hébergement bot discord nodejs',
     'bot discord node.js france',
@@ -62,6 +62,15 @@ export default function HebergementBotDiscordNodejsPage() {
               <p>{item.description}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="my-[clamp(3rem,7vw,5rem)]">
+        <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
+          <h2>Changer la version de Node.js</h2>
+          <p>
+            Dans le panel Pterodactyl, sélectionnez l’image voulue dans l’onglet Startup. Consultez la page <Link className="underline underline-offset-4 hover:text-ink" href="/hebergement-nodejs">hébergement Node.js</Link> pour les versions disponibles et leurs particularités.
+          </p>
         </div>
       </section>
 
