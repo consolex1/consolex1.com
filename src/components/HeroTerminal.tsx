@@ -150,7 +150,7 @@ export default function HeroTerminal({ locale }: { locale: Locale }) {
                 return (
                   <li
                     key={env}
-                    className={`truncate rounded-sm px-1.5 transition-colors duration-150 ${active ? (f.picked ? 'bg-[#46c08a]/15 text-[#46c08a]' : 'bg-[#5aa9ff]/15 text-[#5aa9ff]') : 'text-[#6d6c68]'
+                    className={`truncate rounded-sm px-1.5 transition-colors duration-150 ${active ? (f.picked ? 'bg-[#46c08a]/15 text-[#46c08a]' : 'bg-[#5aa9ff]/15 text-[#5aa9ff]') : 'text-[#8d8c87]'
                       }`}
                   >
                     {active ? (f.picked ? '✓ ' : '› ') : '  '}

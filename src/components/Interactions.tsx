@@ -13,10 +13,11 @@ const SHOWN = ['animate-rise'];
 
 function toggleFaq(card: HTMLElement) {
   const q = card.querySelector('h3');
+  const control = q?.querySelector('button') ?? q;
   const a = card.querySelector('p');
   const open = !card.hasAttribute('data-open');
   card.toggleAttribute('data-open', open);
-  q?.setAttribute('aria-expanded', String(open));
+  control?.setAttribute('aria-expanded', String(open));
   if (a) a.style.maxHeight = open ? `${a.scrollHeight + 32}px` : '';
 }
 
@@ -42,13 +43,13 @@ export default function Interactions() {
     };
 
     const onClick = (e: MouseEvent) => {
-      const h = (e.target as Element | null)?.closest?.('[data-faq] > h3');
-      if (h?.parentElement) toggleFaq(h.parentElement);
+      const control = (e.target as Element | null)?.closest?.('[data-faq] > h3 > button, [data-faq] > h3[role="button"]');
+      if (control?.parentElement?.parentElement) toggleFaq(control.parentElement.parentElement);
     };
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
-      const h = (e.target as Element | null)?.closest?.('[data-faq] > h3');
+      const h = (e.target as Element | null)?.closest?.('[data-faq] > h3[role="button"]');
       if (!h?.parentElement) return;
       e.preventDefault();
       toggleFaq(h.parentElement);
@@ -83,6 +84,11 @@ export default function Interactions() {
     document.querySelectorAll<HTMLElement>('[data-faq]').forEach((card) => {
       const q = card.querySelector('h3');
       if (!q || !card.querySelector('p')) return;
+      const button = q.querySelector('button');
+      if (button) {
+        button.setAttribute('aria-expanded', String(card.hasAttribute('data-open')));
+        return;
+      }
       q.setAttribute('role', 'button');
       q.setAttribute('tabindex', '0');
       q.setAttribute('aria-expanded', String(card.hasAttribute('data-open')));

@@ -80,10 +80,12 @@ export default function Stats({ locale }: { locale: 'fr' | 'en' }) {
             className="border-line py-6 sm:px-6 sm:py-9 not-first:border-t sm:not-first:border-t-0 sm:not-first:border-l sm:first:pl-0 sm:last:pr-0"
           >
             <dt className="font-mono text-[.72rem] tracking-[.08em] text-mute uppercase">{item.label}</dt>
-            <dd className="m-0 mt-3 font-display text-[clamp(2.8rem,7vw,4.6rem)] leading-none font-bold tracking-[-.035em] text-ink tabular-nums">
-              <Figure target={stats ? stats[item.key as keyof typeof stats] : null} start={visible} loading={!ready} />
+            <dd className="m-0 mt-3">
+              <span className="font-display text-[clamp(2.8rem,7vw,4.6rem)] leading-none font-bold tracking-[-.035em] text-ink tabular-nums">
+                <Figure target={stats ? stats[item.key as keyof typeof stats] : null} start={visible} loading={!ready} />
+              </span>
+              <span className="mt-3 block text-[.92rem] leading-normal text-soft">{item.hint}</span>
             </dd>
-            <p className="mt-3 mb-0 text-[.92rem] leading-normal text-soft">{item.hint}</p>
             {i === 0 && failed ? <span className="sr-only">{t.unavailable}</span> : null}
           </div>
         ))}

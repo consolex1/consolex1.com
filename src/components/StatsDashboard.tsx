@@ -79,8 +79,10 @@ export default function StatsDashboard({ locale }: { locale: Locale }) {
                 {counts.map((item) => (
                     <div key={item.key} className="border-line p-5 sm:p-7 not-first:border-t sm:not-first:border-t-0 sm:not-first:border-l">
                         <dt className={label}>{item.label}</dt>
-                        <dd className={bigNumber}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={count} /> : ready ? '—' : skeleton}</dd>
-                        <p className="mt-3 mb-0 text-[.92rem] leading-normal text-soft">{item.hint}</p>
+                        <dd className="m-0">
+                            <span className={`${bigNumber} block`}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={count} /> : ready ? '—' : skeleton}</span>
+                            <span className="mt-3 block text-[.92rem] leading-normal text-soft">{item.hint}</span>
+                        </dd>
                     </div>
                 ))}
             </dl>
@@ -89,8 +91,10 @@ export default function StatsDashboard({ locale }: { locale: Locale }) {
                 {resources.map((item) => (
                     <div key={item.key} className="rounded-xl border border-line bg-panel p-5 sm:p-7">
                         <dt className={label}>{item.label}</dt>
-                        <dd className={bigNumber}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={bytes} /> : ready ? '—' : skeleton}</dd>
-                        <p className="mt-3 mb-0 text-[.92rem] leading-normal text-soft">{item.hint}</p>
+                        <dd className="m-0">
+                            <span className={`${bigNumber} block`}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={bytes} /> : ready ? '—' : skeleton}</span>
+                            <span className="mt-3 block text-[.92rem] leading-normal text-soft">{item.hint}</span>
+                        </dd>
                     </div>
                 ))}
             </dl>
