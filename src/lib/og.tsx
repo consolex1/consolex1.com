@@ -37,7 +37,7 @@ export async function renderOg({ title, description, kicker }: { title: string; 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center' }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={LOGO_DATA_URI} width={56} height={56} alt="" />
+                        <img src={LOGO_DATA_URI} width={56} height={56} alt="consolex1" />
                         <div style={{ display: 'flex', marginLeft: 18, fontFamily: 'Bricolage', fontSize: 36, color: '#f4f2ed' }}>consolex1</div>
                     </div>
                     <div style={{ display: 'flex', fontSize: 24, color: '#8d8c87', textTransform: 'uppercase', letterSpacing: 3 }}>{kicker}</div>

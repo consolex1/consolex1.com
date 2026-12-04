@@ -70,7 +70,7 @@ export default function Loader() {
           </span>
           <Logo size={56} className="size-14 animate-pop" />
         </div>
-        <p className="mt-6 mb-0 font-mono text-xs tracking-[.32em] text-mute uppercase">consolex1</p>
+        <p aria-hidden="true" className="mt-6 mb-0 font-mono text-xs tracking-[.32em] text-mute uppercase">consolex1</p>
         <div className="mt-4 h-0.5 w-40 overflow-hidden rounded-full bg-line">
           <div
             className={`h-full origin-left bg-accent ${phase === 'leaving' ? 'transform-[scaleX(1)] transition-transform duration-300' : 'animate-bar'}`}

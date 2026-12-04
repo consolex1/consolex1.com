@@ -171,7 +171,7 @@ export default function Header({ locale }: HeaderProps) {
         <div className="flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-3">
           <Link href={routes.home} className="inline-flex min-h-11 items-center gap-2.5 font-display text-[1.12rem] font-bold tracking-[-.02em] text-ink no-underline">
             <Logo size={28} />
-            <span>{text.brand}</span>
+            <span aria-hidden="true">{text.brand}</span>
           </Link>
 
           <nav

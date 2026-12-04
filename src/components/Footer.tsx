@@ -73,7 +73,7 @@ export default function Footer({ locale }: FooterProps) {
             className="inline-flex min-h-10 items-center gap-2.5 font-display text-[1.05rem] font-bold tracking-[-.02em] text-ink no-underline"
           >
             <Logo size={24} />
-            <span>consolex1</span>
+            <span aria-hidden="true">consolex1</span>
           </Link>
           <p className="mt-2 mb-0 leading-[1.6]" data-six-seven>
             {links.text}
