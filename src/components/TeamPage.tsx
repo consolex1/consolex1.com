@@ -1,24 +1,11 @@
 import type { Locale } from '@/lib/hosting-pages';
-import { TEAM, type TeamMember } from '@/lib/team';
 import FoundersNote from './FoundersNote';
+import TeamGrid from './TeamGrid';
 
 const text = {
-    fr: { title: 'L’équipe consolex1', kicker: 'Projet indépendant • France', speciality: 'Spécialité', github: 'Le code et les eggs de consolex1 sont publiés sur GitHub.', githubLink: 'github.com/consolex1' },
-    en: { title: 'The consolex1 team', kicker: 'Independent project • France', speciality: 'Speciality', github: 'consolex1 code and eggs are published on GitHub.', githubLink: 'github.com/consolex1' },
+    fr: { title: 'L’équipe consolex1', kicker: 'Projet indépendant • France', github: 'Le code et les eggs de consolex1 sont publiés sur GitHub.', githubLink: 'github.com/consolex1' },
+    en: { title: 'The consolex1 team', kicker: 'Independent project • France', github: 'consolex1 code and eggs are published on GitHub.', githubLink: 'github.com/consolex1' },
 };
-
-function Avatar({ member }: { member: TeamMember }) {
-    const base = 'size-16 shrink-0 rounded-full border border-line-strong';
-    if (member.avatar) {
-        // eslint-disable-next-line @next/next/no-img-element
-        return <img src={member.avatar} alt="" width={64} height={64} loading="lazy" className={`${base} object-cover`} />;
-    }
-    return (
-        <span aria-hidden="true" className={`${base} grid place-items-center bg-panel-hover font-display text-[1.4rem] font-bold text-ink`}>
-            {member.name.charAt(0).toUpperCase()}
-        </span>
-    );
-}
 
 export default function TeamPage({ locale }: { locale: Locale }) {
     const t = text[locale];
@@ -32,26 +19,7 @@ export default function TeamPage({ locale }: { locale: Locale }) {
                     <FoundersNote locale={locale} />
                 </div>
 
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-3 sm:gap-4">
-                    {TEAM.map((member) => (
-                        <section key={member.id} data-reveal className="flex flex-col rounded-xl border border-line bg-panel p-5 sm:p-6" aria-labelledby={`team-${member.id}`}>
-                            <div className="flex items-center gap-4">
-                                <Avatar member={member} />
-                                <div className="min-w-0">
-                                    <h2 id={`team-${member.id}`} className="m-0 text-[1.2rem] leading-[1.2] text-ink">
-                                        <a className="text-inherit no-underline hover:underline hover:decoration-accent hover:underline-offset-[3px]" href={member.url} target="_blank" rel="noopener noreferrer">{member.name}</a>
-                                    </h2>
-                                    <p className="m-0 mt-1.5 font-mono text-[.72rem] tracking-[.08em] text-accent uppercase">{member.role[locale]}</p>
-                                </div>
-                            </div>
-                            <p className="mt-4 mb-0 text-[.95rem] leading-[1.6] text-mute">{member.bio[locale]}</p>
-                            <p className="mt-auto mb-0 border-t border-line pt-4 text-[.9rem] leading-normal text-soft">
-                                <span className="mb-1 block font-mono text-[.72rem] tracking-[.08em] text-mute uppercase">{t.speciality}</span>
-                                {member.speciality[locale]}
-                            </p>
-                        </section>
-                    ))}
-                </div>
+                <TeamGrid locale={locale} />
 
                 <p className="mt-8 mb-0 max-w-160 text-[.95rem] leading-[1.6] text-mute">
                     {t.github}{' '}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import HostingComparator from '@/components/HostingComparator';
+import { loadComparisons } from '@/lib/comparisons';
 
 export const metadata: Metadata = withSocial('/en/hosting-comparison', {
   title: 'Hosting Provider Comparison | consolex1',
@@ -15,6 +16,6 @@ export default function HostingComparisonPage() {
       <h1 className="text-[clamp(1.9rem,5.2vw,3.1rem)]">Compare hosting providers</h1>
       <p className="mt-4 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">Rate a hosting provider you have used and compare it with your experience of consolex1 across several criteria.</p>
     </div>
-    <HostingComparator locale="en" />
+    <HostingComparator locale="en" reviews={loadComparisons()} />
   </section>;
 }

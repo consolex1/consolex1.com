@@ -4,8 +4,10 @@ type Localized = Record<Locale, string>;
 
 export type TeamMember = {
     id: string;
+    // ID Discord : relie le profil au membre renvoyé par l'API staff (/api/staff).
+    discordId?: string;
     name: string;
-    url: string;
+    url?: string;
     // Photo : URL absolue ou fichier dans /public (ex. '/team/aubin.png'). Sans photo, l'initiale est affichée.
     avatar?: string;
     role: Localized;
@@ -16,6 +18,7 @@ export type TeamMember = {
 export const TEAM: TeamMember[] = [
     {
         id: 'console-x1',
+        discordId: '1066067393123733595',
         name: 'console-x1',
         url: 'https://me.consolex1.com',
         avatar: 'https://github.com/console-x1.png',
@@ -28,6 +31,7 @@ export const TEAM: TeamMember[] = [
     },
     {
         id: 'aubin',
+        discordId: '693034688327057428',
         name: 'Aubin',
         url: 'https://projet-devogelaere.com/',
         role: { fr: 'Co-direction & développement', en: 'Co-lead & development' },
@@ -39,6 +43,7 @@ export const TEAM: TeamMember[] = [
     },
     {
         id: 'sakuraishi',
+        discordId: '822874698312318976',
         name: 'Sakuraishi',
         url: 'https://sakuraishi.xyz/',
         role: { fr: 'Co-direction & développement', en: 'Co-lead & development' },
@@ -49,3 +54,9 @@ export const TEAM: TeamMember[] = [
         },
     },
 ];
+
+export const TEAM_PLACEHOLDER = {
+    role: { fr: 'Membre du staff', en: 'Staff member' },
+    speciality: { fr: 'À venir', en: 'Coming soon' },
+    bio: { fr: 'La présentation de ce membre arrive bientôt.', en: 'This member’s bio is coming soon.' },
+} satisfies Pick<TeamMember, 'role' | 'speciality' | 'bio'>;
