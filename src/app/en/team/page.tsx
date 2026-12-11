@@ -4,7 +4,7 @@ import TeamPage from '@/components/TeamPage';
 
 export const metadata: Metadata = withSocial('/en/team', {
     title: 'The consolex1 team',
-    description: 'Meet the consolex1 team: the founder and co-developers behind this independent French hosting provider.',
+    description: 'Meet the consolex1 team: the founder, the directors, and the team members behind this independent French hosting provider.',
     alternates: {
         canonical: 'https://consolex1.com/en/team',
         languages: {

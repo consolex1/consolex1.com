@@ -4,7 +4,7 @@ import TeamPage from '@/components/TeamPage';
 
 export const metadata: Metadata = withSocial('/equipe', {
     title: 'L’équipe consolex1',
-    description: 'Rencontrez l’équipe de consolex1 : le fondateur et les co-développeurs de cet hébergeur indépendant français.',
+    description: 'Rencontrez l’équipe de consolex1 : le fondateur, les administrateurs et les membres de l\'équipe de cet hébergeur indépendant français.',
     alternates: {
         canonical: 'https://consolex1.com/equipe',
         languages: {
